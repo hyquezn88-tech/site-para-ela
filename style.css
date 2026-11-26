@@ -1,27 +1,20 @@
-const express = require("express");
-const path = require("path");
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--ink:#fff7ef;--muted:#f4d8c7;--glass:rgba(255,245,235,.11);--line:rgba(255,245,235,.24);--accent:#ffd1ad}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:linear-gradient(155deg,#2b1835 0%,#713f54 40%,#c66e53 72%,#f0ad74 100%);background-attachment:fixed;position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 10%,rgba(255,222,182,.22),transparent 35%),radial-gradient(circle at 85% 80%,rgba(255,183,130,.18),transparent 30%);z-index:-1}
+.nav{width:min(1100px,92%);margin:auto;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:14px;letter-spacing:.04em;color:var(--ink);text-decoration:none}.links{display:flex;gap:18px;flex-wrap:wrap}.links a{color:var(--muted);font-size:13px;text-decoration:none;opacity:.85}.links a:hover,.links a.active{color:white;opacity:1}
+.hero{min-height:calc(100vh - 75px);width:min(800px,90%);margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;padding:45px 0 30px}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:10px;color:#ffe2ca}.hero h1,.page h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(38px,7vw,70px);line-height:1.12;margin:18px 0}.hero h1 span,.page h1 span{font-style:italic;color:#ffd6b7}.lead{color:#ffeadc;max-width:570px;line-height:1.8;font-size:15px}.counter-wrap{margin:35px 0 25px;padding:24px 30px;border:1px solid var(--line);background:var(--glass);border-radius:24px;backdrop-filter:blur(10px);min-width:min(420px,90vw)}.counter-label{font-size:12px;color:#ffe5d1}.counter{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,54px);margin:12px 0 4px}.counter-sub{font-size:12px;color:var(--muted)}.button{display:inline-flex;align-items:center;gap:12px;background:#fff2e6;color:#6c3e4a;text-decoration:none;border-radius:999px;padding:13px 22px;font-size:13px;font-weight:600;transition:.2s}.button:hover{transform:translateY(-2px);box-shadow:0 8px 30px #35172a33}.button.secondary{background:transparent;border:1px solid var(--line);color:var(--ink)}.bottom-note{margin-top:45px;color:#ffe0ca;font-size:11px;letter-spacing:.1em}
+.page{width:min(950px,90%);margin:55px auto 40px;text-align:center;min-height:calc(100vh - 160px)}.page h1{font-size:clamp(35px,6vw,60px)}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:35px 0}.photo{border:1px solid var(--line);padding:8px;background:rgba(255,245,235,.1);border-radius:18px;cursor:pointer;transition:.25s;overflow:hidden}.photo:hover{transform:translateY(-4px)}.photo img{width:100%;height:340px;object-fit:cover;border-radius:12px;display:block}.photo-caption{padding:11px 4px 5px;font-size:12px;color:#ffe4d0}.page-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:35px 0}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(17,8,18,.92);z-index:20;align-items:center;justify-content:center;padding:25px}.lightbox.show{display:flex}.lightbox img{max-width:88vw;max-height:86vh;object-fit:contain;border-radius:12px}.lightbox button{position:absolute;border:0;background:rgba(255,255,255,.12);color:white;font-size:30px;border-radius:50%;width:46px;height:46px;cursor:pointer}.lightbox .close{top:20px;right:20px}.lightbox .prev{left:18px}.lightbox .next{right:18px}
+.music-card{max-width:550px;margin:35px auto;padding:25px;background:var(--glass);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(10px)}.music-icon{font-size:42px;color:#ffe0c1}.music-title{font-family:'Playfair Display',serif;font-size:24px;margin:8px}.music-desc{font-size:13px;color:var(--muted);margin-bottom:20px}.music-card iframe{border-radius:12px}.text-link{display:inline-block;margin-top:16px;color:#fff0df;font-size:13px}
+.envelope{margin:30px auto 20px;width:min(340px,90%);height:170px;border:1px solid var(--line);border-radius:16px;background:rgba(255,230,205,.16);color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;font:inherit;cursor:pointer;transition:.3s}.envelope:hover{transform:scale(1.02);background:rgba(255,230,205,.23)}.envelope-heart{font-size:42px}.letter{max-width:680px;margin:20px auto;padding:clamp(22px,5vw,45px);background:#fff5e8;color:#6d4350;border-radius:14px;text-align:left;box-shadow:0 18px 50px #2c102b35;font-family:'Playfair Display',serif;font-size:17px;line-height:1.85}.letter p{margin:20px 0}.letter-top{text-align:center;font-size:13px;letter-spacing:.1em;color:#b7786d}.sign{text-align:right;font-style:italic}.hidden{display:none}
+@media(max-width:700px){.nav{flex-direction:column;align-items:center}.links{justify-content:center;gap:14px}.gallery{grid-template-columns:1fr;max-width:420px;margin:25px auto}.photo img{height:auto;max-height:600px}.page{margin-top:35px}.counter-wrap{min-width:0;width:100%}.lightbox .prev{left:8px}.lightbox .next{right:8px}}
 
-const app = express();
-const PORT = process.env.PORT || 3000;
 
-app.use(express.static(__dirname));
-
-app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
-});
-
-app.get("/carta", (req, res) => {
-  res.sendFile(path.join(__dirname, "carta.html"));
-});
-
-app.get("/memorias", (req, res) => {
-  res.sendFile(path.join(__dirname, "memorias.html"));
-});
-
-app.get("/playlist", (req, res) => {
-  res.sendFile(path.join(__dirname, "playlist.html"));
-});
-
-app.listen(PORT, () => {
-  console.log(`Site funcionando na porta ${PORT}`);
-});
+.messages{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:35px 0;text-align:left}
+.message-card{padding:clamp(20px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(9px);box-shadow:0 10px 30px #2d142522}
+.message-kicker{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#ffe0c5}
+.message-card h2{font-family:'Playfair Display',serif;font-weight:500;font-size:25px;color:#fff1df;margin:12px 0}
+.message-card p{font-size:14px;line-height:1.85;color:#ffeadc;margin:0}
+.letter-intro{margin:30px auto 0;color:#ffe7d5;max-width:550px}
+@media(max-width:700px){.messages{grid-template-columns:1fr}}
