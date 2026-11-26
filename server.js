@@ -43,6 +43,6 @@ app.get('/carta', (_req, res) => {
   res.sendFile(path.join(__dirname, 'carta.html'));
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`Site no ar na porta ${PORT}`);
 });
